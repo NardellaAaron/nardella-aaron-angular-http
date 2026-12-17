@@ -1,0 +1,14 @@
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { CatFact } from '../modelli/cat-fact';
+
+@Injectable({ providedIn: 'root' })
+export class CatService {
+  private readonly http = inject(HttpClient);
+  private readonly url = 'https://catfact.ninja/fact';
+
+  getFact(): Observable<CatFact> {
+    return this.http.get<CatFact>(this.url);
+  }
+}

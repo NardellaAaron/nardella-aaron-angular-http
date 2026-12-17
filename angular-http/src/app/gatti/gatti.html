@@ -1,1 +1,26 @@
-<p>gatti works!</p>
+<h2>Curiosità sui gatti</h2>
+
+<div class="mb-3">
+  <button type="button" class="btn btn-primary" (click)="caricaFatto()">
+    Nuova curiosità
+  </button>
+</div>
+
+@if (loading()) {
+  <div class="spinner-border text-primary mb-3" role="status"></div>
+}
+
+@if (errore()) {
+  <div class="alert alert-danger">{{ errore() }}</div>
+}
+
+@if (fact(); as f) {
+  <div class="card">
+    <div class="card-body">
+      <p class="card-text fs-5 mb-2">{{ f.fact }}</p>
+      <p class="card-subtitle text-body-secondary small mb-0">
+        Lunghezza: {{ f.length }} caratteri
+      </p>
+    </div>
+  </div>
+}
