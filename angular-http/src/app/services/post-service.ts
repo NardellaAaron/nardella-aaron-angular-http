@@ -1,9 +1,9 @@
-import { Service, inject } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Post } from '../modelli/post';
 
-@Service()
+@Injectable({ providedIn: 'root' })
 export class PostService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = 'https://jsonplaceholder.typicode.com/posts';
