@@ -1,1 +1,35 @@
-<p>nasa works!</p>
+<h2>NASA - Foto astronomica del giorno</h2>
+
+<div class="mb-3">
+  <button type="button" class="btn btn-primary" (click)="caricaFoto()">
+    Carica foto del giorno
+  </button>
+</div>
+
+@if (loading()) {
+  <div class="spinner-border text-primary mb-3" role="status"></div>
+}
+
+@if (errore()) {
+  <div class="alert alert-danger">{{ errore() }}</div>
+}
+
+@if (apod(); as a) {
+  <div class="card">
+    @if (a.media_type === 'image') {
+      <img [src]="a.url" [alt]="a.title" class="card-img-top">
+    }
+    <div class="card-body">
+      <h3 class="h5 card-title">{{ a.title }}</h3>
+      <p class="card-subtitle text-body-secondary small mb-2">
+        {{ a.date }}@if (a.copyright) { — {{ a.copyright }} }
+      </p>
+      <p class="card-text">{{ a.explanation }}</p>
+      @if (a.media_type === 'video') {
+        <a [href]="a.url" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm">
+          Apri video
+        </a>
+      }
+    </div>
+  </div>
+}
