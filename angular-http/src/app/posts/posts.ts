@@ -38,6 +38,28 @@ export class Posts {
       error: (err: HttpErrorResponse) => this.gestisciErrore(err),
     });
   }
+  creaPost(titolo: string, corpo: string): void {
+    if (!titolo.trim() || !corpo.trim()) {
+      this.errore.set('Inserisci sia il titolo che il testo del post.');
+      return;
+    }
+
+    this.inizia();
+    this.postService
+      .addPost({
+        userId: 1,
+        title: titolo,
+        body: corpo,
+      })
+      .subscribe({
+        next: (nuovo) => {
+          this.post.set(nuovo);
+          this.posts.update((lista) => [nuovo, ...lista]);
+          this.loading.set(false);
+        },
+        error: (err: HttpErrorResponse) => this.gestisciErrore(err),
+      });
+  }
 
   private inizia(): void {
     this.loading.set(true);

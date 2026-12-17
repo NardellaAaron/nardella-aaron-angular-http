@@ -12,7 +12,24 @@
   </div>
 
 </div>
-
+<div class="card mb-4">
+    <div class="card-body">
+      <h3 class="h5 card-title">Nuovo post</h3>
+      <div class="mb-2">
+        <input #titolo type="text" class="form-control" placeholder="Titolo del post">
+      </div>
+      <div class="mb-2">
+        <textarea #corpo class="form-control" rows="2" placeholder="Testo del post"></textarea>
+      </div>
+      <button
+        type="button"
+        class="btn btn-success"
+        (click)="creaPost(titolo.value, corpo.value); titolo.value = ''; corpo.value = ''"
+      >
+        Invia post
+      </button>
+    </div>
+  </div>
 @if (loading()) {
   <div class="spinner-border text-primary mb-3" role="status"></div>
 }
